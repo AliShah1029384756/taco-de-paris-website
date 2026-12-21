@@ -8,3 +8,50 @@ const toggle=document.querySelector(".mobile-menu-toggle");toggle?.addEventListe
 document.querySelectorAll(".desktop-nav a").forEach(link=>link.addEventListener("click",()=>{document.querySelector(".site-header").classList.remove("menu-open");toggle?.setAttribute("aria-expanded","false")}));
 document.getElementById("year").textContent=new Date().getFullYear();
 let saved="es";try{saved=localStorage.getItem("taco-paris-language")||"es"}catch(e){}setLanguage(saved);
+const menuData=[
+{ id:"kebab",es:"DONER KEBAB",en:"DONER KEBAB",items:[
+["Rollo Kebab","6"],["Lahmacon Especial","8"],["Pita Kebab","6"],["French Taco","8"],["Hamburguesa","6"],["Kebab Box","7"],["Kebab Gratinadas","9"],["Campero","6"],["Sultan","10"],["HotDog","5"],["Patata","3"],["Patata Nuggets","7"]]},
+{ id:"menu",es:"MENÚ",en:"MEALS",items:[
+["Rollo Kebab","8.50"],["Rollo Kebab XL","12"],["Lahmacon Especial","11"],["Pita Kebab o Falafel","8","Pita Kebab or Falafel"],["Hamburguesa","8"],["Hot Dog","8"],["Kebab Box","9"],["Plato Sultan","11"],["Patatas Gratinadas","11"],["Pizza con Patatas o Bebida","10","Pizza with fries or a drink"],["Menú infantil","8.50","Kids' menu"],["French Taco","11"],["Campero","9"]]},
+{ id:"vegetables",es:"VEGETABLES",en:"VEGETARIAN",items:[
+["Rollo o Pita Falafel","6","Falafel roll or pita"],["Plato Falafel","10","Falafel plate"],["Ensalada Griega","8","Greek salad"],["Ensalada Pollo","8","Chicken salad"],["Ensalada Atún","8","Tuna salad"]]},
+{ id:"platos",es:"PLATOS",en:"PLATES",items:[
+["Plato Pichuga de pollo","12","Chicken breast plate"],["Plato brocheta","12","Skewer plate"],["Plato alitas","12","Wings plate"],["Plato kofte","12","Kofte plate"]]},
+{ id:"tacos",es:"TACOS",en:"TACOS",items:[
+["PARIS","8","Patatas fritas, pollo marinado, cheddar, salsa de queso (salsa a elegir)","French fries, marinated chicken, cheddar, cheese sauce (choice of sauce)"],
+["LYON","8","Patatas fritas, ternera, cheddar, salsa de queso (salsa a elegir)","French fries, beef, cheddar, cheese sauce (choice of sauce)"],
+["TOULOUSE","10","Patatas fritas, ternera, pollo, cheddar, salsa de queso (salsa a elegir)","French fries, beef, chicken, cheddar, cheese sauce (choice of sauce)"],
+["CASA","8","Patatas fritas, pollo kebab, cheddar, salsa de queso (salsa a elegir)","French fries, kebab chicken, cheddar, cheese sauce (choice of sauce)"],
+["POLLO CRUJIENTE","10","Patatas fritas, pollo crujiente, cheddar, salsa de queso (salsa a elegir)","French fries, crispy chicken, cheddar, cheese sauce (choice of sauce)"],
+["TENDER DE POLLO","10","Patatas fritas, tender de pollo, cheddar, salsa de queso (salsa a elegir)","French fries, chicken tender, cheddar, cheese sauce (choice of sauce)"],
+["MONSTRUO","11","Patatas fritas, ternera, pollo marinado, pollo crujiente, kebab, cheddar, salsa de queso (salsa a elegir)","French fries, beef, marinated chicken, crispy chicken, kebab, cheddar, cheese sauce (choice of sauce)"],
+["ROYAL","10","Patatas fritas, ternera, pollo marinado, pollo kebab, cheddar, salsa de queso (salsa a elegir)","French fries, beef, marinated chicken, kebab chicken, cheddar, cheese sauce (choice of sauce)"],
+["KEBAB","8","Patatas fritas, kebab, cheddar, salsa de queso (salsa a elegir)","French fries, kebab, cheddar, cheese sauce (choice of sauce)"],
+["TACO BOX","10","Patatas fritas, kebab crujiente, cheddar, salsa de queso (salsa a elegir)","French fries, crispy kebab, cheddar, cheese sauce (choice of sauce)"],
+["TACO VEGETAL","9","Patata, falafel, cheddar, ensalada, salsa de queso (salsa a elegir)","Potato, falafel, cheddar, salad, cheese sauce (choice of sauce)"]]},
+{ id:"pizzas",es:"PIZZAS",en:"PIZZAS",items:[
+["TROZO DE PIZZA","3.5","Porción de pizza","Pizza slice"],
+["MARGARITA","7","Con queso, salsa tomate y orégano","With cheese, tomato sauce and oregano"],
+["VEGETAL","8","Queso, champiñones, pimiento, tomate, aceitunas y maíz","Cheese, mushrooms, peppers, tomato, olives and corn"],
+["POLLO","9","Queso, pollo, cebolla, pimientos, champiñones","Cheese, chicken, onion, peppers, mushrooms"],
+["KEBAB","9","Con queso, salsa tomate y pollo o ternera","With cheese, tomato sauce and chicken or beef"],
+["SALMÓN","8","Queso, salmón ahumado, pimientos, cebolla, champiñones","Cheese, smoked salmon, peppers, onion, mushrooms"],
+["AL TONNO","9","Queso, atún, cebolla, champiñones","Cheese, tuna, onion, mushrooms"],
+["MARINERA","10","Queso, atún, salmón, gambas, aceitunas","Cheese, tuna, salmon, prawns, olives"],
+["SALAMI","9","Queso, salami, pimiento, aceitunas","Cheese, salami, peppers, olives"],
+["PEPERONI","9","Queso, peperoni, champiñones","Cheese, peperoni, mushrooms"],
+["JAMÓN Y QUESO","9","Queso y jamón","Cheese and ham"],
+["PROSCIUTTO","10","Queso, jamón york, champiñones, tomate, queso feta","Cheese, york ham, mushrooms, tomato, feta cheese"],
+["4 QUESOS","9","4 quesos","4 cheese"],
+["ROQUEFORT","10","Queso, jamón york, champiñones, cebolla, pimiento, Roquefort","Cheese, ham york, mushrooms, onion, peppers, Roquefort cheese"],
+["HAWAI","9","Queso, jamón york, piña, Roquefort","Cheese, york ham, pineapple, Roquefort cheese"],
+["BARBACOA","10","Queso, jamón york, pollo, ternera","Cheese, york ham, chicken, beef"],
+["BELLA NAPOLI","10","Queso, peperoni, pollo, champiñones","Cheese, peperoni, chicken, mushrooms"],
+["MEXICANA","10","Queso, ternera, cebolla, jalapeño, peperoni, tomate","Cheese, beef, onion, jalapeño pepper, peperoni, tomato"],
+["TIKKA","10","Queso, pollo marinado, cebolla, pimiento","Cheese, marinated chicken, onion, peppers"],
+["JAMÓN Y POLLO","9","Queso, jamón y pollo","Cheese, ham and chicken"]]}
+];
+const menuLabels={es:{browse:"ELIGE TU CATEGORÍA",prices:"PRECIOS EN EUROS · IVA INCLUIDO",items:"PRODUCTOS",upgrade:"HAZLOS MENU +3€ | L +2€ · XL +3€ · XXL +4€",upgradeNote:"Consulta en el restaurante las opciones de tamaño y menú."},en:{browse:"CHOOSE A CATEGORY",prices:"PRICES IN EUROS · VAT INCLUDED",items:"ITEMS",upgrade:"MAKE IT A MEAL +€3 | L +€2 · XL +€3 · XXL +€4",upgradeNote:"Ask the restaurant about available meal and size options."}};
+function renderMenu(lang){const tabs=document.getElementById("menu-tabs"),list=document.getElementById("menu-list");if(!tabs||!list)return;const labels=menuLabels[lang]||menuLabels.es;tabs.innerHTML=menuData.map((c,i)=>'<button class="menu-tab'+(i===0?' active':'')+'" type="button" data-category="'+c.id+'">'+(lang==="en"?c.en:c.es)+'</button>').join("");list.innerHTML=menuData.map(c=>'<section class="menu-category" id="category-'+c.id+'"><div class="menu-category-heading"><h3>'+(lang==="en"?c.en:c.es)+'</h3><span>'+String(c.items.length).padStart(2,"0")+' '+labels.items+'</span></div><div class="menu-items">'+c.items.map(item=>'<article class="menu-item"><div class="menu-item-top"><h4>'+item[0]+'</h4><span class="menu-price">'+(lang==="en"?"€":"")+(item[1])+(lang==="en"?"":"€")+'</span></div>'+(item[2]?'<p class="menu-description">'+(lang==="en"?(item[3]||item[2]):item[2])+(item[3]?'<span class="english">'+(lang==="en"?item[2]:item[3])+'</span>':'')+'</p>':'')+'</article>').join("")+'</div></section>').join("")+'<p class="menu-bottom-note"><strong>'+labels.upgrade+'</strong><br>'+labels.upgradeNote+'</p>';tabs.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>{tabs.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===btn));document.getElementById("category-"+btn.dataset.category)?.scrollIntoView({behavior:"smooth",block:"start"})}));}
+const originalSetLanguage=setLanguage;setLanguage=function(lang){originalSetLanguage(lang);renderMenu(lang);const b=document.querySelector(".menu-toolbar p"),s=document.querySelector(".menu-toolbar span"),m=document.querySelector(".map-link");if(b)b.textContent=(menuLabels[lang]||menuLabels.es).browse;if(s)s.textContent=(menuLabels[lang]||menuLabels.es).prices;if(m)m.textContent=lang==="en"?"Open location in Google Maps ↗":"Ver ubicación en Google Maps ↗";};
+renderMenu(document.documentElement.lang||"es");
