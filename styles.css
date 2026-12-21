@@ -71,3 +71,6 @@ body.cart-lock{overflow:hidden}
  .cart-line{grid-template-columns:minmax(0,1fr) auto;row-gap:7px}.cart-line-price{grid-column:1;grid-row:2}.cart-remove{grid-column:2;grid-row:1}.cart-qty{grid-column:2;grid-row:2}
 }
 @media(max-width:380px){.brand-copy strong{font-size:15px}.brand-logo{width:41px;height:41px}.header-order{font-size:8px;padding:9px 7px}.hero h1{font-size:60px}.menu-tab{padding:10px;font-size:9px}}
+
+.illustrative-label{position:absolute;right:12px;top:12px;z-index:2;background:#111d;color:#fff;padding:6px 8px;border:1px solid #ffffff55;font-size:8px;font-weight:800;letter-spacing:1px;border-radius:2px}
+@media(max-width:680px){.illustrative-label{font-size:7px;padding:5px 7px;right:8px;top:8px}}
