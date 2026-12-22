@@ -287,3 +287,26 @@ body{background:var(--paper);color:var(--black)}
 
 /* Smart mobile cart bar — never cover the page while the cart is empty */
 .mobile-order[hidden]{display:none!important}
+
+
+/* MOBILE NAV VISIBILITY FIX — keep the menu control visible on narrow phones */
+@media (max-width:620px){
+  .header{display:flex;align-items:center;min-width:0;}
+  .brand{flex:1 1 auto;min-width:0;}
+  .brand span{min-width:0;}
+  .header-tools{flex:0 0 auto;min-width:0;}
+  .menu-toggle{display:grid!important;flex:0 0 42px;width:42px;min-width:42px;height:42px;position:relative;z-index:24;place-items:center;cursor:pointer;touch-action:manipulation;}
+  .nav{z-index:23;}
+  .nav.open{display:flex!important;visibility:visible;opacity:1;pointer-events:auto;}
+}
+@media (max-width:420px){
+  .header{padding-left:10px;padding-right:10px;gap:5px;}
+  .brand img{width:35px;height:35px;}
+  .brand b{font-size:14px;white-space:nowrap;}
+  .brand small{font-size:5px;white-space:nowrap;}
+  .header-cart{display:none;}
+  .header-tools{margin-left:auto;gap:3px;}
+  .languages{gap:0;}
+  .languages button{padding:6px 4px;font-size:8px;}
+  .menu-toggle{flex-basis:42px;width:42px;min-width:42px;height:42px;}
+}
