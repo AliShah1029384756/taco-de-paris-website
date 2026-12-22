@@ -132,3 +132,7 @@
 .customer-field input:focus{border-color:var(--red);outline:2px solid #e3182228}
 .customer-field label{font-size:9px;font-weight:900;letter-spacing:.08em}
 @media(max-width:620px){.customer-field input{min-height:48px}}
+
+/* Fix: keep each ADD button in normal flow below its menu item content */
+.menu-item{padding-bottom:17px}
+.menu-add{position:static;display:inline-flex;align-items:center;justify-content:center;margin-top:12px;min-height:38px}
