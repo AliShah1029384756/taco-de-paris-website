@@ -87,3 +87,44 @@ body.cart-lock{overflow:hidden}
 .place-photo figcaption{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;gap:14px;padding:24px 24px 15px;background:linear-gradient(transparent,#111d);color:#fff;font-size:10px;font-weight:800;letter-spacing:1.5px}
 .place-photo figcaption span:first-child{font:700 21px var(--display);letter-spacing:1px}
 @media(max-width:680px){.place-section{padding-top:55px;padding-bottom:58px}.place-heading{grid-template-columns:1fr;gap:12px;margin-bottom:20px}.place-heading h2{font-size:clamp(39px,11vw,52px)}.place-description{font-size:13px}.place-photo img{max-height:230px;object-fit:contain;object-position:center}.place-photo figcaption{padding:22px 13px 11px;font-size:8px;letter-spacing:1px}.place-photo figcaption span:first-child{font-size:17px}}
+
+
+/* Brand alignment: match the real red-and-black TACO DE PARIS shop */
+:root{--ink:#171717;--ink2:#101010;--paper:#f7f7f7;--gold:#f4c400;--gold2:#ffd21a;--red:#e01820;--muted:#bdbdbd;--line:rgba(255,255,255,.16)}
+.site-header{background:#101010;border-bottom:3px solid #e01820}
+.brand-copy strong i,.footer-brand i{color:#f4c400}
+.desktop-nav a:hover,.lang-btn.active{color:#ffd21a}
+.header-order,.button-gold{background:#e01820;color:#fff}
+.hero{background:linear-gradient(112deg,#111 0%,#171717 46%,#5b080d 100%)}
+.hero:before{background:linear-gradient(90deg,#111 0%,#171717ed 43%,#8f111b33 100%)}
+.hero h1 em{color:#fff}
+.hero h1>span{color:#f4c400}
+.eyebrow,.eyebrow>span:first-child{color:#f4c400;background-color:transparent}
+.eyebrow>span:first-child{background:#f4c400}
+.halal-mark{color:#f4c400;border-color:#f4c400}
+.intro-strip{background:#e01820;color:#fff}
+.menu-teaser{background:#f7f7f7}
+.menu-tabs{background:#f7f7f7}
+.menu-tab.active,.menu-tab[aria-selected="true"]{background:#e01820;color:#fff;border-color:#e01820}
+.menu-price{color:#b50f18;background:#fff0f0}
+.menu-add{border-color:#e01820;color:#b50f18}
+.menu-add:hover{background:#e01820;color:#fff}
+.menu-bottom-note{border-left-color:#e01820}
+.service-section{background:#151515}
+.service-facts article{border-color:#ffffff25}
+.fact-icon{color:#f4c400}
+.contact-section{background:#fff}
+.contact-badge{background:#e01820;color:#fff}
+.map-link,.text-link{color:#c41019}
+.site-footer{background:#101010;border-top:4px solid #e01820}
+.floating-whatsapp{background:#168b50}
+.place-section{background:#f1f1f1}
+.place-heading h2 em{color:#e01820}
+.place-photo{border:5px solid #171717;box-shadow:0 12px 32px #0002}
+.place-photo figcaption{background:linear-gradient(transparent,#101010e8)}
+@media(max-width:680px){
+ .site-header{border-bottom-width:2px}
+ .hero{background:linear-gradient(160deg,#101010 0%,#171717 62%,#650b12 100%)}
+ .hero:before{background:linear-gradient(180deg,#101010 0%,#171717ee 58%,#4c080d99 100%)}
+ .place-photo{border-width:3px}
+}
