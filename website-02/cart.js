@@ -10,7 +10,7 @@ const w=t(),items=$("#cart-items"),sum=$("#cart-summary");if(!items)return;
 items.innerHTML=cart.size?[...cart.values()].map(x=>'<article class="cart-line"><div><b>'+x.name+'</b><small>'+money(x.price)+' · '+money(x.price*x.qty)+'</small></div><div class="qty-control"><button type="button" data-qty="'+x.id+'" data-step="-1">−</button><span>'+x.qty+'</span><button type="button" data-qty="'+x.id+'" data-step="1">+</button></div><button type="button" class="cart-remove" data-remove="'+x.id+'">'+w.remove+'</button></article>').join(""):'<p class="cart-empty">'+w.empty+'</p>';
 const isDelivery=$('input[name="orderType"]:checked')?.value==="delivery";
 sum.innerHTML='<div><span>'+w.subtotal+'</span><b>'+money(subtotal())+'</b></div>'+(isDelivery?'<div><span>'+w.fee+'</span><b>'+w.confirm+'</b></div>':'<p>'+w.pickupInfo+'</p>');
-$("#cart-count").textContent=[...cart.values()].reduce((n,x)=>n+x.qty,0);$("#cart-total").textContent=money(subtotal());
+const count=[...cart.values()].reduce((n,x)=>n+x.qty,0);$("#cart-count").textContent=count;if($("#cart-count-top"))$("#cart-count-top").textContent=count;$("#cart-total").textContent=money(subtotal());
 document.querySelectorAll("[data-cart]").forEach(el=>{if(w[el.dataset.cart])el.textContent=w[el.dataset.cart]});
 document.querySelectorAll(".menu-add").forEach(b=>{const x=cart.get(b.dataset.add);b.textContent=x?(document.documentElement.lang==="en"?"ADD":document.documentElement.lang==="fr"?"AJOUTER":"AÑADIR")+" + "+x.qty:(document.documentElement.lang==="en"?"ADD +":document.documentElement.lang==="fr"?"AJOUTER +":"AÑADIR +")});
 }
