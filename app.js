@@ -105,7 +105,7 @@ renderMenu(document.documentElement.lang||"es");
   function sendOrder(){
     const lang=tr(),sum=total();if(!cart.size)return;
     const validation=document.getElementById("cart-validation");
-    if(sum<10){validation.textContent=lang.minimum;return}
+    if(orderType==="delivery"&&sum<10){validation.textContent=lang.minimum;return}
     const name=document.getElementById("order-name").value.trim(),phone=document.getElementById("order-phone").value.trim(),address=document.getElementById("order-address").value.trim(),area=document.getElementById("order-area").value.trim();
     if(orderType==="delivery"&&!address){validation.textContent=lang.addressRequired;document.getElementById("order-address").focus();return}
     const en=document.documentElement.lang==="en";const rows=Array.from(cart.values()).map(x=>"- "+x.qty+" × "+x.name+" ("+money(x.price)+" each) = "+money(x.price*x.qty)).join("\n");
