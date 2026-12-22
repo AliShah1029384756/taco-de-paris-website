@@ -53,19 +53,19 @@
   <title>TACO DE PARIS — French Tacos, Kebab & Pizza in Málaga</title>
 </head>
 <body>
-  <a class="skip-link" href="#home">Skip to main content</a>
-  <div class="topline"><span class="live-dot"></span><span data-i18n="hours">ABIERTO TODOS LOS DÍAS · 15:00–07:00</span><span class="topline-note">MÁLAGA, ESPAÑA</span></div>
+  <a class="skip-link" href="#home" data-i18n="skipLink">Skip to main content</a>
+  <div class="topline"><span class="live-dot"></span><span data-i18n="hours">ABIERTO TODOS LOS DÍAS · 15:00–07:00</span><span class="topline-note" data-i18n="topLocation">MÁLAGA, ESPAÑA</span></div>
   <header class="header">
     <a class="brand" href="#home" aria-label="TACO DE PARIS home">
       <img src="../assets/1797873447934.png" alt="TACO DE PARIS original logo" width="55" height="55" loading="eager" fetchpriority="high" decoding="sync">
-      <span><b>TACO DE PARIS</b><small>FRENCH TACOS · KEBAB · PIZZAS</small></span>
+      <span><b>TACO DE PARIS</b><small data-i18n="brandTagline">FRENCH TACOS · KEBAB · PIZZAS</small></span>
     </a>
     <nav class="nav" id="main-nav" aria-label="Main navigation">
       <a href="#menu" data-i18n="menu">MENÚ</a><a href="#story" data-i18n="place">EL LOCAL</a><a href="#visit" data-i18n="visit">CÓMO LLEGAR</a><a href="#faq" data-i18n="faqNav">INFO</a>
     </nav>
     <div class="header-tools">
       <div class="languages" aria-label="Choose language"><button type="button" data-lang="es" class="active" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
-      <button class="header-cart cart-launch" type="button">CART <span id="cart-count-top">0</span></button><a class="header-cta" href="https://wa.me/34622456838" target="_blank" rel="noopener" data-i18n="order">PEDIR <span>↗</span></a>
+      <button class="header-cart cart-launch" type="button" data-i18n="cartButton">CART <span id="cart-count-top">0</span></button><a class="header-cta" href="https://wa.me/34622456838" target="_blank" rel="noopener" data-i18n="order">PEDIR <span>↗</span></a>
     </div>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><i></i><i></i></button>
   </header>
@@ -74,17 +74,17 @@
     <section class="hero">
       <div class="hero-copy">
         <p class="kicker"><span>01</span><b data-i18n="kicker">MÁLAGA STREET FOOD</b></p>
-        <h1>GOOD FOOD.<br><em>GOOD MOOD.</em></h1>
+        <h1 data-i18n="heroTitle">GOOD FOOD.<br><em>GOOD MOOD.</em></h1>
         <p class="hero-lead" data-i18n="intro">French tacos, kebab y pizzas. Tus favoritos, preparados para llevar.</p>
         <div class="hero-actions"><a class="button button-red" href="#menu" data-i18n="explore">DESCUBRIR EL MENÚ <span>↓</span></a><a class="button button-light" href="https://maps.app.goo.gl/JDP1Z9PTPxXP8dSb7" target="_blank" rel="noopener" data-i18n="directions">CÓMO LLEGAR ↗</a></div>
-        <div class="hero-tags"><span>TAKEAWAY</span><span>DELIVERY</span><span>HALAL OPTIONS</span></div>
+        <div class="hero-tags"><span data-i18n="tagTakeaway">TAKEAWAY</span><span data-i18n="tagDelivery">DELIVERY</span><span data-i18n="tagHalal">HALAL OPTIONS</span></div>
       </div>
       <div class="hero-photo">
         <img src="../assets/1797904171344.jpg" alt="Inside the TACO DE PARIS takeaway shop in Málaga">
         <div class="photo-label"><span data-i18n="realPlace">ESTE ES NUESTRO LOCAL</span><b>TACO DE PARIS · MÁLAGA</b></div>
         <div class="round-stamp">BON<br>APPÉTIT<br><span>✳</span></div>
       </div>
-      <div class="hero-index"><span>FRENCH TACOS</span><span>KEBAB</span><span>PIZZAS</span><b>02 / MÁLAGA</b></div>
+      <div class="hero-index"><span data-i18n="heroTacos">FRENCH TACOS</span><span data-i18n="heroKebab">KEBAB</span><span data-i18n="heroPizzas">PIZZAS</span><b>02 / MÁLAGA</b></div>
     </section>
 
     <section class="intro-band" aria-label="Restaurant highlights"><span data-i18n="fresh">HECHO PARA DISFRUTAR</span><b>✳</b><span>FRENCH TACOS · KEBAB · PIZZAS</span><b>✳</b><span data-i18n="late">ABIERTO HASTA TARDE</span></section>
@@ -132,7 +132,7 @@
   </main>
 
   <aside class="cart-drawer" id="cart-drawer" aria-hidden="true"><div class="cart-backdrop" data-close-cart></div><section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title"><header class="cart-header"><div><p class="eyebrow" data-cart="yourOrder">TU PEDIDO</p><h2 id="cart-title" data-cart="cart">CARRITO</h2></div><button type="button" class="cart-close" data-close-cart aria-label="Close">×</button></header><div id="cart-items" class="cart-items" aria-live="polite" aria-relevant="additions text"></div><div id="cart-summary" class="cart-summary" aria-live="polite"></div><form id="checkout-form" class="checkout-form"><h3 data-cart="fulfilment">¿CÓMO LO QUIERES?</h3><div class="customer-field"><label for="customer-name" data-cart="customerName">NOMBRE (OPCIONAL)</label><input id="customer-name" type="text" maxlength="60" autocomplete="name" placeholder="Tu nombre"></div><div class="order-types"><label><input type="radio" name="orderType" value="pickup" checked><span data-cart="pickup">RECOGER</span></label><label><input type="radio" name="orderType" value="delivery"><span data-cart="delivery">DELIVERY</span></label></div><div id="delivery-fields" hidden><label for="delivery-address" data-cart="deliveryAddress">DIRECCIÓN DE ENTREGA</label><textarea id="delivery-address" rows="2" autocomplete="street-address" maxlength="240" placeholder="Calle, número, piso y localidad"></textarea><p data-cart="deliveryInfo">Entrega dentro de 3 km · Mínimo 10 € · Confirma zona y coste con el local.</p></div><label for="payment-method" data-cart="payment">PREFERENCIA DE PAGO</label><select id="payment-method"><option value="cash" data-cart="cash">Efectivo</option><option value="card" data-cart="card">Tarjeta</option></select><p class="checkout-note" data-cart="checkoutNote">El pedido se confirma directamente con el restaurante por WhatsApp. No se realiza ningún pago online.</p><p id="checkout-error" class="checkout-error" role="alert"></p><button class="button button-red checkout-submit" type="submit" data-cart="sendOrder">CONTINUAR POR WHATSAPP ↗</button></form></section></aside>
-  <footer class="footer"><a href="#home">TACO DE PARIS<span>®</span></a><p>FRENCH TACOS · KEBAB · PIZZAS</p><small>© <span id="year"></span> TACO DE PARIS · MÁLAGA</small></footer>
+  <footer class="footer"><a href="#home">TACO DE PARIS<span>®</span></a><p data-i18n="footerTagline">FRENCH TACOS · KEBAB · PIZZAS</p><small>© <span id="year"></span> TACO DE PARIS · MÁLAGA</small></footer>
   <button class="mobile-order cart-launch" type="button"><span data-cart="viewCart">VER CARRITO</span><b><span id="cart-count">0</span> · <span id="cart-total">€0.00</span></b></button>
 </body>
 </html>
