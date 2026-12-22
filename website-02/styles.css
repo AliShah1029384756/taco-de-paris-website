@@ -124,3 +124,11 @@
  .cart-summary{margin-bottom:20px}
  .checkout-submit{min-height:54px}
 }
+
+
+/* ORDER EXPERIENCE 3.0 — customer detail and WhatsApp receipt */
+.customer-field{display:grid;gap:8px}
+.customer-field input{width:100%;min-height:46px;border:1px solid #bdbdbd;background:#fff;padding:12px;font:13px var(--sans);color:var(--black);border-radius:0}
+.customer-field input:focus{border-color:var(--red);outline:2px solid #e3182228}
+.customer-field label{font-size:9px;font-weight:900;letter-spacing:.08em}
+@media(max-width:620px){.customer-field input{min-height:48px}}
