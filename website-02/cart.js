@@ -39,7 +39,7 @@ if(delivery)lines.push(w.address+": "+address,w.area,w.feeNote);
 lines.push(w.paymentLabel+": "+($("#payment-method").value==="cash"?w.cashPay:w.cardPay),"",w.thanks);
 window.open("https://wa.me/34622456838?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
 });
-document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setTimeout(render,0)));
+// Keep every cart label in sync with the active document language, including changes made by the main app.\nnew MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 restoreCart();
 render();
 })();
