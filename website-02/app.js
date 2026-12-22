@@ -102,7 +102,10 @@ const frDescriptions={
 "BELLA NAPOLI":"Fromage, pepperoni, poulet et champignons",
 "MEXICANA":"Fromage, bœuf, oignon, jalapeño, pepperoni et tomate",
 "TIKKA":"Fromage, poulet mariné, oignon et poivrons",
-"JAMÓN Y POLLO":"Fromage, jambon et poulet"
+"JAMÓN Y POLLO":"Fromage, jambon et poulet",
+"Pita Kebab o Falafel":"Pita kebab ou falafel",
+"Pizza con Patatas o Bebida":"Pizza avec frites ou boisson",
+"Menú infantil":"Menu enfant"
 };
 const menuPhotos={kebab:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=1100&q=80",menu:"https://images.unsplash.com/photo-1568901346375-23c9450c58bd?auto=format&fit=crop&w=1100&q=80",vegetables:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1100&q=80",platos:"https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1100&q=80",tacos:"https://lecheesy-audincourt.fr/uploads/bd3e579b686747a685dbcee08e4a87aa.webp",pizzas:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1100&q=80"};
 let activeCategory="all";
