@@ -283,3 +283,7 @@ body{background:var(--paper);color:var(--black)}
 #menu-list .taco-options label:last-child{grid-column:1/-1}
 #menu-list .taco-options select:focus-visible,#menu-list .taco-options input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media(max-width:620px){#menu-list .taco-options{grid-template-columns:1fr 1fr;gap:8px;padding:10px}#menu-list .taco-options select,#menu-list .taco-options input[type=text]{font-size:12px;min-height:40px}}
+
+
+/* Smart mobile cart bar — never cover the page while the cart is empty */
+.mobile-order[hidden]{display:none!important}
