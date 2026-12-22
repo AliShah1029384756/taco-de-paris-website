@@ -15,7 +15,8 @@ document.querySelectorAll("[data-cart]").forEach(el=>{if(w[el.dataset.cart])el.t
 document.querySelectorAll(".menu-add").forEach(b=>{const x=cart.get(b.dataset.add);b.textContent=x?(document.documentElement.lang==="en"?"ADD":document.documentElement.lang==="fr"?"AJOUTER":"AÑADIR")+" + "+x.qty:(document.documentElement.lang==="en"?"ADD +":document.documentElement.lang==="fr"?"AJOUTER +":"AÑADIR +")});
 }
 function open(){const d=$("#cart-drawer");d.classList.add("open");d.setAttribute("aria-hidden","false");document.body.classList.add("cart-open");render()}
-function close(){const d=$("#cart-drawer");d.classList.remove("open");d.setAttribute("aria-hidden","true");document.body.classList.remove("cart-open")}\ndocument.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#cart-drawer")?.classList.contains("open"))close()});
+function close(){const d=$("#cart-drawer");d.classList.remove("open");d.setAttribute("aria-hidden","true");document.body.classList.remove("cart-open")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#cart-drawer")?.classList.contains("open"))close()});
 document.addEventListener("click",e=>{
 const a=e.target.closest("[data-add]");if(a){const x=cart.get(a.dataset.add);if(x)x.qty++;else cart.set(a.dataset.add,{id:a.dataset.add,name:a.dataset.name,price:Number(a.dataset.price),qty:1});render();return}
 const q=e.target.closest("[data-qty]");if(q){const x=cart.get(q.dataset.qty);if(x){x.qty+=Number(q.dataset.step);if(x.qty<1)cart.delete(q.dataset.qty)}render();return}
