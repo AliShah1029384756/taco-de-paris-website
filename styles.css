@@ -254,3 +254,20 @@ body{background:#f6f6f4;color:#171717}
  .menu-description .english{font-size:10px}
  .menu-add{bottom:8px;min-height:34px;padding:7px 12px}
 }
+
+
+/* Appetising category photography — illustrative stock imagery until real dish photos are supplied */
+.menu-category-photo{height:205px;position:relative;overflow:hidden;background:#171717}
+.menu-category-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(1.08);transition:transform .55s ease}
+.menu-category:hover .menu-category-photo img{transform:scale(1.035)}
+.menu-category-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#111b 0%,#1116 35%,transparent 75%),linear-gradient(0deg,#1118,transparent 42%);pointer-events:none}
+.menu-photo-label,.menu-photo-index{position:absolute;z-index:1;bottom:14px;color:#fff;font-size:9px;font-weight:800;letter-spacing:1.4px}
+.menu-photo-label{left:18px;background:#e31822;padding:7px 9px}
+.menu-photo-index{right:18px;text-shadow:0 1px 5px #000}
+.menu-category-heading{border-top:3px solid #e31822}
+@media(max-width:680px){
+ .menu-category-photo{height:155px}
+ .menu-photo-label,.menu-photo-index{font-size:8px;bottom:10px}
+ .menu-photo-label{left:12px;padding:6px 8px}
+ .menu-photo-index{right:12px}
+}
