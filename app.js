@@ -13,7 +13,7 @@ const menuData=[
 ["Rollo Kebab","6"],["Lahmacon Especial","8"],["Pita Kebab","6"],["French Taco","8"],["Hamburguesa","6"],["Kebab Box","7"],["Kebab Gratinadas","9"],["Campero","6"],["Sultan","10"],["HotDog","5"],["Patata","3"],["Patata Nuggets","7"]]},
 { id:"menu",es:"MENÚ",en:"MEALS",items:[
 ["Rollo Kebab","8.50"],["Rollo Kebab XL","12"],["Lahmacon Especial","11"],["Pita Kebab o Falafel","8","Pita Kebab or Falafel"],["Hamburguesa","8"],["Hot Dog","8"],["Kebab Box","9"],["Plato Sultan","11"],["Patatas Gratinadas","11"],["Pizza con Patatas o Bebida","10","Pizza with fries or a drink"],["Menú infantil","8.50","Kids' menu"],["French Taco","11"],["Campero","9"]]},
-{ id:"vegetables",es:"VEGETABLES",en:"VEGETARIAN",items:[
+{ id:"vegetables",es:"VEGETALES",en:"SALADS & MORE",items:[
 ["Rollo o Pita Falafel","6","Falafel roll or pita"],["Plato Falafel","10","Falafel plate"],["Ensalada Griega","8","Greek salad"],["Ensalada Pollo","8","Chicken salad"],["Ensalada Atún","8","Tuna salad"]]},
 { id:"platos",es:"PLATOS",en:"PLATES",items:[
 ["Plato Pichuga de pollo","12","Chicken breast plate"],["Plato brocheta","12","Skewer plate"],["Plato alitas","12","Wings plate"],["Plato kofte","12","Kofte plate"]]},
