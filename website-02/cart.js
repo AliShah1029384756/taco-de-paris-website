@@ -7,15 +7,16 @@ fr:{yourOrder:"VOTRE COMMANDE",cart:"PANIER",empty:"Votre panier est vide. Ajout
 const cart=new Map(),$=s=>document.querySelector(s),lang=()=>translations[document.documentElement.lang]||translations.es,t=()=>lang(),money=n=>"€"+n.toFixed(2).replace(/\.00$/,""),subtotal=()=>[...cart.values()].reduce((s,x)=>s+x.price*x.qty,0);
 function render(){
 const w=t(),items=$("#cart-items"),sum=$("#cart-summary");if(!items)return;
-items.innerHTML=cart.size?[...cart.values()].map(x=>'<article class="cart-line"><div><b>'+x.name+'</b><small>'+money(x.price)+' · '+money(x.price*x.qty)+'</small></div><div class="qty-control"><button type="button" data-qty="'+x.id+'" data-step="-1">−</button><span>'+x.qty+'</span><button type="button" data-qty="'+x.id+'" data-step="1">+</button></div><button type="button" class="cart-remove" data-remove="'+x.id+'">'+w.remove+'</button></article>').join(""):'<p class="cart-empty">'+w.empty+'</p>';
+items.innerHTML=cart.size?[...cart.values()].map(x=>'<article class="cart-line"><div><b>'+x.name+'</b><small>'+money(x.price)+' · '+money(x.price*x.qty)+'</small></div><div class="qty-control"><button type="button" data-qty="'+x.id+'" data-step="-1" aria-label="Decrease quantity of '+x.name+'">−</button><span aria-live="polite">'+x.qty+'</span><button type="button" data-qty="'+x.id+'" data-step="1" aria-label="Increase quantity of '+x.name+'">+</button></div><button type="button" class="cart-remove" data-remove="'+x.id+'">'+w.remove+'</button></article>').join(""):'<p class="cart-empty">'+w.empty+'</p>';
 const isDelivery=$('input[name="orderType"]:checked')?.value==="delivery";
 sum.innerHTML='<div><span>'+w.subtotal+'</span><b>'+money(subtotal())+'</b></div>'+(isDelivery?'<div><span>'+w.fee+'</span><b>'+w.confirm+'</b></div>':'<p>'+w.pickupInfo+'</p>');
 const count=[...cart.values()].reduce((n,x)=>n+x.qty,0);$("#cart-count").textContent=count;if($("#cart-count-top"))$("#cart-count-top").textContent=count;$("#cart-total").textContent=money(subtotal());
 document.querySelectorAll("[data-cart]").forEach(el=>{if(w[el.dataset.cart])el.textContent=w[el.dataset.cart]});
 document.querySelectorAll(".menu-add").forEach(b=>{const x=cart.get(b.dataset.add);b.textContent=x?(document.documentElement.lang==="en"?"ADD":document.documentElement.lang==="fr"?"AJOUTER":"AÑADIR")+" + "+x.qty:(document.documentElement.lang==="en"?"ADD +":document.documentElement.lang==="fr"?"AJOUTER +":"AÑADIR +")});
 }
-function open(){const d=$("#cart-drawer");d.classList.add("open");d.setAttribute("aria-hidden","false");document.body.classList.add("cart-open");render()}
-function close(){const d=$("#cart-drawer");d.classList.remove("open");d.setAttribute("aria-hidden","true");document.body.classList.remove("cart-open")}
+let previousFocus=null;
+function open(){const d=$("#cart-drawer");if(d.classList.contains("open"))return;previousFocus=document.activeElement;d.classList.add("open");d.setAttribute("aria-hidden","false");document.body.classList.add("cart-open");render();d.querySelector(".cart-close")?.focus()}
+function close(){const d=$("#cart-drawer");if(!d.classList.contains("open"))return;d.classList.remove("open");d.setAttribute("aria-hidden","true");document.body.classList.remove("cart-open");previousFocus?.focus()}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#cart-drawer")?.classList.contains("open"))close()});
 document.addEventListener("click",e=>{
 const a=e.target.closest("[data-add]");if(a){const x=cart.get(a.dataset.add);if(x)x.qty++;else cart.set(a.dataset.add,{id:a.dataset.add,name:a.dataset.name,price:Number(a.dataset.price),qty:1});render();return}
