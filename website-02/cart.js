@@ -5,7 +5,11 @@ en:{yourOrder:"YOUR ORDER",cart:"YOUR CART",customerName:"YOUR NAME (OPTIONAL)",
 fr:{yourOrder:"VOTRE COMMANDE",cart:"PANIER",customerName:"VOTRE NOM (FACULTATIF)",namePlaceholder:"Votre nom",deliveryPlaceholder:"Rue, numéro, étage et ville",receiptItems:"ARTICLES",orderTotal:"SOUS-TOTAL (HORS LIVRAISON)",empty:"Votre panier est vide. Ajoutez un article du menu.",fulfilment:"COMMENT LE SOUHAITEZ-VOUS ?",pickup:"À EMPORTER",delivery:"LIVRAISON",deliveryAddress:"ADRESSE DE LIVRAISON",deliveryInfo:"Livraison dans un rayon de 3 km · Minimum 10 € · Zone et frais à confirmer.",payment:"MODE DE PAIEMENT",cash:"Espèces",card:"Carte",checkoutNote:"La commande est confirmée directement sur WhatsApp. Aucun paiement en ligne.",sendOrder:"CONTINUER SUR WHATSAPP ↗",viewCart:"VOIR LE PANIER",remove:"Retirer",subtotal:"Sous-total",fee:"Frais de livraison",confirm:"À confirmer par le restaurant",pickupInfo:"Aucun minimum pour les commandes à emporter.",min:"Minimum de 10 € pour la livraison.",addressRequired:"Veuillez saisir votre adresse.",area:"Veuillez confirmer que votre adresse est dans un rayon de 3 km.",intro:"Bonjour TACO DE PARIS. Je souhaite passer cette commande :",pickupOrder:"À emporter",deliveryOrder:"Livraison",address:"Adresse",cashPay:"Espèces",cardPay:"Carte",feeNote:"Frais de livraison : à confirmer avec le restaurant.",thanks:"Merci de confirmer la disponibilité et la commande.",orderTypeLabel:"Type de commande",paymentLabel:"Paiement"}
 };
 const cart=new Map(),$=s=>document.querySelector(s),lang=()=>translations[document.documentElement.lang]||translations.es,t=()=>lang(),money=n=>"€"+n.toFixed(2).replace(/\.00$/,""),subtotal=()=>[...cart.values()].reduce((s,x)=>s+x.price*x.qty,0);
+const CART_STORAGE_KEY="taco-paris-v2-cart";
+function saveCart(){try{localStorage.setItem(CART_STORAGE_KEY,JSON.stringify([...cart.values()]))}catch(error){}}
+function restoreCart(){try{const saved=JSON.parse(localStorage.getItem(CART_STORAGE_KEY)||"[]");if(Array.isArray(saved))saved.slice(0,100).forEach(x=>{const price=Number(x?.price),qty=Number(x?.qty);if(!x||typeof x.id!=="string"||typeof x.name!=="string"||!x.name.trim()||!Number.isFinite(price)||price<0||!Number.isInteger(qty)||qty<1)return;cart.set(x.id,{id:x.id,name:x.name,price,qty})})}catch(error){}}
 function render(){
+saveCart();
 const w=t(),items=$("#cart-items"),sum=$("#cart-summary");if(!items)return;
 items.innerHTML=cart.size?[...cart.values()].map(x=>'<article class="cart-line"><div><b>'+x.name+'</b><small>'+money(x.price)+' · '+money(x.price*x.qty)+'</small></div><div class="qty-control"><button type="button" data-qty="'+x.id+'" data-step="-1" aria-label="Decrease quantity of '+x.name+'">−</button><span aria-live="polite">'+x.qty+'</span><button type="button" data-qty="'+x.id+'" data-step="1" aria-label="Increase quantity of '+x.name+'">+</button></div><button type="button" class="cart-remove" data-remove="'+x.id+'">'+w.remove+'</button></article>').join(""):'<p class="cart-empty">'+w.empty+'</p>';
 const isDelivery=$('input[name="orderType"]:checked')?.value==="delivery";
@@ -35,5 +39,6 @@ lines.push(w.paymentLabel+": "+($("#payment-method").value==="cash"?w.cashPay:w.
 window.open("https://wa.me/34622456838?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
 });
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setTimeout(render,0)));
+restoreCart();
 render();
 })();
