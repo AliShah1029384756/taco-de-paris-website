@@ -52,13 +52,56 @@ const menuLabels={
  en:{items:"ITEMS",upgrade:"MAKE IT A MEAL +€3 | L +€2 · XL +€3 · XXL +€4",upgradeNote:"Ask the restaurant about available meal and size options.",search:"Search the menu...",empty:"No menu items match your search."},
  fr:{items:"ARTICLES",upgrade:"FORMULE +3€ | L +2€ · XL +3€ · XXL +4€",upgradeNote:"Renseignez-vous auprès du restaurant sur les tailles et formules disponibles.",search:"Rechercher dans le menu...",empty:"Aucun article ne correspond à votre recherche."}
 };
+const frCategoryNames={kebab:"DONER KEBAB",menu:"MENUS",vegetables:"SALADES & PLUS",platos:"ASSIETTES",tacos:"TACOS",pizzas:"PIZZAS"};
+const frDescriptions={
+"Rollo o Pita Falafel":"Rouleau ou pita au falafel",
+"Plato Falafel":"Assiette de falafels",
+"Ensalada Griega":"Salade grecque",
+"Ensalada Pollo":"Salade au poulet",
+"Ensalada Atún":"Salade au thon",
+"Plato Pichuga de pollo":"Assiette de blanc de poulet",
+"Plato brocheta":"Assiette de brochettes",
+"Plato alitas":"Assiette d’ailes de poulet",
+"Plato kofte":"Assiette de köfte",
+"PARIS":"Frites, poulet mariné, cheddar et sauce au fromage (sauce au choix)",
+"LYON":"Frites, bœuf, cheddar et sauce au fromage (sauce au choix)",
+"TOULOUSE":"Frites, bœuf, poulet, cheddar et sauce au fromage (sauce au choix)",
+"CASA":"Frites, poulet kebab, cheddar et sauce au fromage (sauce au choix)",
+"POLLO CRUJIENTE":"Frites, poulet croustillant, cheddar et sauce au fromage (sauce au choix)",
+"TENDER DE POLLO":"Frites, tenders de poulet, cheddar et sauce au fromage (sauce au choix)",
+"MONSTRUO":"Frites, bœuf, poulet mariné, poulet croustillant, kebab, cheddar et sauce au fromage (sauce au choix)",
+"ROYAL":"Frites, bœuf, poulet mariné, poulet kebab, cheddar et sauce au fromage (sauce au choix)",
+"KEBAB":"Frites, kebab, cheddar et sauce au fromage (sauce au choix)",
+"TACO BOX":"Frites, kebab croustillant, cheddar et sauce au fromage (sauce au choix)",
+"TACO VEGETAL":"Pommes de terre, falafels, cheddar, salade et sauce au fromage (sauce au choix)",
+"TROZO DE PIZZA":"Part de pizza",
+"MARGARITA":"Fromage, sauce tomate et origan",
+"VEGETAL":"Fromage, champignons, poivrons, tomate, olives et maïs",
+"POLLO":"Fromage, poulet, oignon, poivrons et champignons",
+"KEBAB":"Fromage, sauce tomate et poulet ou bœuf",
+"SALMÓN":"Fromage, saumon fumé, poivrons, oignon et champignons",
+"AL TONNO":"Fromage, thon, oignon et champignons",
+"MARINERA":"Fromage, thon, saumon, crevettes et olives",
+"SALAMI":"Fromage, salami, poivrons et olives",
+"PEPERONI":"Fromage, pepperoni et champignons",
+"JAMÓN Y QUESO":"Fromage et jambon",
+"PROSCIUTTO":"Fromage, jambon blanc, champignons, tomate et feta",
+"4 QUESOS":"Quatre fromages",
+"ROQUEFORT":"Fromage, jambon, champignons, oignon, poivrons et roquefort",
+"HAWAI":"Fromage, jambon, ananas et roquefort",
+"BARBACOA":"Fromage, jambon, poulet et bœuf",
+"BELLA NAPOLI":"Fromage, pepperoni, poulet et champignons",
+"MEXICANA":"Fromage, bœuf, oignon, jalapeño, pepperoni et tomate",
+"TIKKA":"Fromage, poulet mariné, oignon et poivrons",
+"JAMÓN Y POLLO":"Fromage, jambon et poulet"
+};
 const menuPhotos={kebab:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=1100&q=80",menu:"https://images.unsplash.com/photo-1568901346375-23c9450c58bd?auto=format&fit=crop&w=1100&q=80",vegetables:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1100&q=80",platos:"https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1100&q=80",tacos:"https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=1100&q=80",pizzas:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1100&q=80"};
 let activeCategory="all";
 function renderMenu(lang){
  const tabs=document.getElementById("menu-tabs"),list=document.getElementById("menu-list");if(!tabs||!list)return;
  const labels=menuLabels[lang]||menuLabels.es,query=(document.getElementById("menu-search")?.value||"").trim().toLocaleLowerCase();
- tabs.innerHTML=menuData.map((c,i)=>'<button class="menu-tab'+((activeCategory===c.id||activeCategory==="all"&&i===0)?' active':'')+'" type="button" data-category="'+c.id+'"><span class="tab-number">0'+(i+1)+'</span> '+(lang==="en"?c.en:c.es)+' <span class="tab-count">'+String(c.items.length).padStart(2,"0")+'</span></button>').join("");
- list.innerHTML=menuData.map((c,ci)=>{const items=c.items.filter(item=>!query||item.join(" ").toLocaleLowerCase().includes(query));const visible=(activeCategory==="all"||activeCategory===c.id)&&items.length>0;return '<section class="menu-category" id="category-'+c.id+'" '+(visible?'':'hidden')+'><div class="menu-category-photo"><img src="'+menuPhotos[c.id]+'" alt="'+(lang==="en"?c.en:c.es)+' illustrative food photograph" loading="lazy" decoding="async"><span class="menu-photo-label">'+(lang==="fr"?"PHOTO ILLUSTRATIVE":lang==="en"?"ILLUSTRATIVE PHOTO":"IMAGEN ILUSTRATIVA")+'</span><span class="menu-photo-index">0'+(ci+1)+' / 06</span></div><header class="menu-category-heading"><div class="menu-category-title"><span class="menu-section-number">0'+(ci+1)+'</span><div><p>TACO DE PARIS</p><h3>'+(lang==="en"?c.en:lang==="fr"?c.en:c.es)+'</h3></div></div><span class="menu-category-count">'+items.length+' '+labels.items+'</span></header><div class="menu-items">'+items.map(item=>'<article class="menu-item"><div class="menu-item-top"><h4>'+item[0]+'</h4><span class="menu-price">€'+item[1]+'</span></div>'+(item[2]?'<p class="menu-description">'+(lang==="es"?item[2]:item[3]||item[2])+(item[3]&&lang==="es"?'<span class="english">'+item[3]+'</span>':'')+'</p>':'')+'<button type="button" class="menu-add" data-add="'+c.id+'-'+ci+'-'+c.items.indexOf(item)+'" data-name="'+item[0]+'" data-price="'+item[1]+'">'+(document.documentElement.lang==="en"?"ADD +":document.documentElement.lang==="fr"?"AJOUTER +":"AÑADIR +")+'</button></article>').join("")+'</div></section>'}).join("")+(query&&!menuData.some(c=>c.items.some(item=>item.join(" ").toLocaleLowerCase().includes(query)))?'<p class="menu-empty">'+labels.empty+'</p>':'')+'<p class="menu-bottom-note"><strong>'+labels.upgrade+'</strong><br>'+labels.upgradeNote+'</p>';
+ tabs.innerHTML=menuData.map((c,i)=>'<button class="menu-tab'+((activeCategory===c.id||activeCategory==="all"&&i===0)?' active':'')+'" type="button" data-category="'+c.id+'"><span class="tab-number">0'+(i+1)+'</span> '+(lang==="en"?c.en:lang==="fr"?frCategoryNames[c.id]:c.es)+' <span class="tab-count">'+String(c.items.length).padStart(2,"0")+'</span></button>').join("");
+ list.innerHTML=menuData.map((c,ci)=>{const items=c.items.filter(item=>!query||item.join(" ").toLocaleLowerCase().includes(query));const visible=(activeCategory==="all"||activeCategory===c.id)&&items.length>0;return '<section class="menu-category" id="category-'+c.id+'" '+(visible?'':'hidden')+'><div class="menu-category-photo"><img src="'+menuPhotos[c.id]+'" alt="'+(lang==="en"?c.en:c.es)+' illustrative food photograph" loading="lazy" decoding="async"><span class="menu-photo-label">'+(lang==="fr"?"PHOTO ILLUSTRATIVE":lang==="en"?"ILLUSTRATIVE PHOTO":"IMAGEN ILUSTRATIVA")+'</span><span class="menu-photo-index">0'+(ci+1)+' / 06</span></div><header class="menu-category-heading"><div class="menu-category-title"><span class="menu-section-number">0'+(ci+1)+'</span><div><p>TACO DE PARIS</p><h3>'+(lang==="en"?c.en:lang==="fr"?frCategoryNames[c.id]:c.es)+'</h3></div></div><span class="menu-category-count">'+items.length+' '+labels.items+'</span></header><div class="menu-items">'+items.map(item=>'<article class="menu-item"><div class="menu-item-top"><h4>'+item[0]+'</h4><span class="menu-price">€'+item[1]+'</span></div>'+(item[2]?'<p class="menu-description">'+(lang==="es"?item[2]:lang==="fr"?(frDescriptions[item[0]]||item[3]||item[2]):(item[3]||item[2]))+(item[3]&&lang==="es"?'<span class="english">'+item[3]+'</span>':'')+'</p>':'')+'<button type="button" class="menu-add" data-add="'+c.id+'-'+ci+'-'+c.items.indexOf(item)+'" data-name="'+item[0]+'" data-price="'+item[1]+'">'+(document.documentElement.lang==="en"?"ADD +":document.documentElement.lang==="fr"?"AJOUTER +":"AÑADIR +")+'</button></article>').join("")+'</div></section>'}).join("")+(query&&!menuData.some(c=>c.items.some(item=>item.join(" ").toLocaleLowerCase().includes(query)))?'<p class="menu-empty">'+labels.empty+'</p>':'')+'<p class="menu-bottom-note"><strong>'+labels.upgrade+'</strong><br>'+labels.upgradeNote+'</p>';
  tabs.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.category;renderMenu(document.documentElement.lang||"es");document.getElementById("category-"+activeCategory)?.scrollIntoView({behavior:"smooth",block:"start"})}));
  tabs.querySelectorAll("button").forEach(btn=>btn.classList.toggle("active",btn.dataset.category===activeCategory));
 }
