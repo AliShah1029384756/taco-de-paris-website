@@ -128,3 +128,66 @@ body.cart-lock{overflow:hidden}
  .hero:before{background:linear-gradient(180deg,#101010 0%,#171717ee 58%,#4c080d99 100%)}
  .place-photo{border-width:3px}
 }
+
+/* FINAL BRAND SYSTEM — match the real red-and-black takeaway shop */
+:root{--ink:#171717;--ink2:#101010;--paper:#f6f6f4;--red:#e31822;--gold:#f4c400;--gold2:#ffd21a;--muted:#777;--line:rgba(255,255,255,.15)}
+body{background:#f6f6f4;color:#171717}
+.announcement{background:#e31822;color:#fff}
+.site-header{background:#101010;color:#fff;border-bottom:3px solid #e31822}
+.brand-copy strong i,.footer-brand i{color:#f4c400}
+.desktop-nav a:hover,.lang-btn.active{color:#f4c400}
+.header-order,.button-gold{background:#e31822;color:#fff}
+.header-order:hover,.button-gold:hover{background:#b90f18}
+.hero{min-height:620px;background:linear-gradient(90deg,#101010 0%,#151515 52%,#2b090c 100%)}
+.hero:before{background:linear-gradient(90deg,#101010 0%,#151515f5 42%,#15151588 72%,#15151535 100%)}
+.hero-art{display:none}
+.hero:after{content:"";position:absolute;z-index:0;right:0;top:0;bottom:0;width:54%;background:linear-gradient(90deg,#151515 0%,#15151520 42%,#15151510 100%),url("assets/1797904171344.jpg") center/cover no-repeat;opacity:.68}
+.hero-content{z-index:2}
+.hero h1 em{color:#fff}.hero h1>span{color:#f4c400}
+.eyebrow{color:#f4c400}.eyebrow>span:first-child{background:#f4c400}
+.hero-description{color:#e0e0e0}
+.button-outline{border:1px solid #ffffff80}
+.halal-mark{color:#f4c400;border-color:#f4c400}
+.intro-strip{background:#e31822;color:#fff}.intro-strip b{color:#f4c400}
+.menu-teaser{background:#f6f6f4}
+.section-heading h2,.contact-top h2{color:#171717}.section-heading h2 span{color:#e31822}
+.menu-toolbar{color:#333}.menu-tabs{background:#f6f6f4}
+.menu-tab{border:1px solid #d5d5d5;background:#fff;color:#222}
+.menu-tab.active,.menu-tab[aria-selected="true"]{background:#e31822;color:#fff;border-color:#e31822}
+.menu-category-visual{border-radius:3px}
+.menu-category-visual-shade{background:linear-gradient(90deg,#101010e8 0%,#1010108a 52%,#10101010 100%)}
+.menu-category-visual-copy span,.menu-category-visual-copy small{color:#ffe15a}
+.menu-item{border-bottom:1px solid #dededb}.menu-item h4{color:#171717}
+.menu-price{background:#fff0f0;color:#c40f19}
+.menu-add{background:#fff;border:1px solid #e31822;color:#c40f19}
+.menu-add:hover{background:#e31822;color:#fff}
+.menu-bottom-note{background:#fff0f0;border-left:3px solid #e31822;color:#333}
+.service-section{background:#141414;color:#fff;border-top:5px solid #e31822}
+.service-copy .eyebrow{color:#f4c400}.service-copy h2 em{color:#e31822}
+.service-copy>p:not(.eyebrow){color:#d0d0d0}.text-link{color:#f4c400}
+.service-facts article{border-bottom:1px solid #ffffff24}.fact-icon{color:#f4c400}
+.service-facts h3{color:#fff}.service-facts p{color:#c8c8c8}
+.place-section{background:#ededeb}.place-heading h2{color:#171717}.place-heading h2 em{color:#e31822}
+.place-description{color:#4d4d4d}
+.place-photo{max-width:900px;border:4px solid #171717;border-radius:3px;box-shadow:0 10px 28px #0002}
+.place-photo img{max-height:340px}
+.place-photo figcaption{background:linear-gradient(transparent,#101010e8)}
+.contact-section{background:#f6f6f4}.contact-top h2 em{color:#e31822}
+.contact-badge{background:#e31822;color:#fff}
+.contact-grid>div{border-top:2px solid #e31822}.contact-grid small{color:#555}
+.contact-phone{color:#171717}.map-link{color:#c40f19}.payment-methods b{color:#e31822}
+.site-footer{background:#101010;color:#fff;border-top:4px solid #e31822}
+.site-footer p,.site-footer small{color:#c5c5c5}.back-top{background:#e31822;color:#fff}
+.floating-whatsapp{background:#168b50}
+#cart-launcher{background:#e31822;color:#fff;border:1px solid #b90f18}
+.cart-head{background:#151515}.cart-subtotal strong{color:#b90f18}
+.cart-type button.selected{background:#e31822;border-color:#e31822;color:#fff}.cart-send{background:#168b50}
+@media(max-width:900px){.hero{min-height:600px}.hero:after{width:58%;opacity:.38}}
+@media(max-width:680px){
+ .hero{min-height:650px;padding-top:58px}
+ .hero:before{background:linear-gradient(180deg,#101010 0%,#101010f5 46%,#101010a8 100%)}
+ .hero:after{top:auto;left:0;right:0;bottom:0;width:100%;height:42%;opacity:.42;background-image:linear-gradient(0deg,#10101015,#101010 100%),url("assets/1797904171344.jpg");background-position:center 52%}
+ .hero-content{max-width:100%}.hero h1{font-size:clamp(58px,16vw,82px)}
+ .place-photo{max-width:100%;border-width:3px}.place-photo img{max-height:210px}
+ .menu-tabs{background:#f6f6f4}.site-footer{border-top-width:3px}
+}
