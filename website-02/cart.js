@@ -1,0 +1,36 @@
+(()=>{
+const translations={
+es:{yourOrder:"TU PEDIDO",cart:"CARRITO",empty:"Tu carrito está vacío. Añade algo del menú.",fulfilment:"¿CÓMO LO QUIERES?",pickup:"RECOGER",delivery:"DELIVERY",deliveryAddress:"DIRECCIÓN DE ENTREGA",deliveryInfo:"Entrega dentro de 3 km · Mínimo 10 € · Confirma zona y coste con el local.",payment:"PREFERENCIA DE PAGO",cash:"Efectivo",card:"Tarjeta",checkoutNote:"El pedido se confirma directamente con el restaurante por WhatsApp. No se realiza ningún pago online.",sendOrder:"CONTINUAR POR WHATSAPP ↗",viewCart:"VER CARRITO",remove:"Quitar",subtotal:"Subtotal",fee:"Coste de entrega",confirm:"A confirmar por el local",pickupInfo:"Sin pedido mínimo para recoger.",min:"El pedido mínimo para delivery es 10 €.",addressRequired:"Escribe tu dirección de entrega.",area:"Confirma con el restaurante que tu dirección está dentro de 3 km.",intro:"Hola TACO DE PARIS. Quiero hacer este pedido:",pickupOrder:"Recogida",deliveryOrder:"Delivery",address:"Dirección",cashPay:"Efectivo",cardPay:"Tarjeta",feeNote:"Coste de entrega: por confirmar con el restaurante.",thanks:"Por favor, confirmad disponibilidad y el pedido. ¡Gracias!"},
+en:{yourOrder:"YOUR ORDER",cart:"YOUR CART",empty:"Your cart is empty. Add something from the menu.",fulfilment:"HOW WOULD YOU LIKE IT?",pickup:"PICKUP",delivery:"DELIVERY",deliveryAddress:"DELIVERY ADDRESS",deliveryInfo:"Delivery within 3 km · €10 minimum · Confirm area and fee with the shop.",payment:"PAYMENT PREFERENCE",cash:"Cash",card:"Card",checkoutNote:"The restaurant confirms your order on WhatsApp. No online payment is taken.",sendOrder:"CONTINUE ON WHATSAPP ↗",viewCart:"VIEW CART",remove:"Remove",subtotal:"Subtotal",fee:"Delivery fee",confirm:"To be confirmed by the shop",pickupInfo:"No minimum order for pickup.",min:"The delivery minimum is €10.",addressRequired:"Please enter your delivery address.",area:"Please confirm with the restaurant that your address is within 3 km.",intro:"Hello TACO DE PARIS. I would like to place this order:",pickupOrder:"Pickup",deliveryOrder:"Delivery",address:"Address",cashPay:"Cash",cardPay:"Card",feeNote:"Delivery fee: to be confirmed by the restaurant.",thanks:"Please confirm availability and the order. Thank you!"},
+fr:{yourOrder:"VOTRE COMMANDE",cart:"PANIER",empty:"Votre panier est vide. Ajoutez un article du menu.",fulfilment:"COMMENT LE SOUHAITEZ-VOUS ?",pickup:"À EMPORTER",delivery:"LIVRAISON",deliveryAddress:"ADRESSE DE LIVRAISON",deliveryInfo:"Livraison dans un rayon de 3 km · Minimum 10 € · Zone et frais à confirmer.",payment:"MODE DE PAIEMENT",cash:"Espèces",card:"Carte",checkoutNote:"La commande est confirmée directement sur WhatsApp. Aucun paiement en ligne.",sendOrder:"CONTINUER SUR WHATSAPP ↗",viewCart:"VOIR LE PANIER",remove:"Retirer",subtotal:"Sous-total",fee:"Frais de livraison",confirm:"À confirmer par le restaurant",pickupInfo:"Aucun minimum pour les commandes à emporter.",min:"Minimum de 10 € pour la livraison.",addressRequired:"Veuillez saisir votre adresse.",area:"Veuillez confirmer que votre adresse est dans un rayon de 3 km.",intro:"Bonjour TACO DE PARIS. Je souhaite passer cette commande :",pickupOrder:"À emporter",deliveryOrder:"Livraison",address:"Adresse",cashPay:"Espèces",cardPay:"Carte",feeNote:"Frais de livraison : à confirmer avec le restaurant.",thanks:"Merci de confirmer la disponibilité et la commande."}
+};
+const cart=new Map(),$=s=>document.querySelector(s),lang=()=>translations[document.documentElement.lang]||translations.es,t=()=>lang(),money=n=>"€"+n.toFixed(2).replace(/\.00$/,""),subtotal=()=>[...cart.values()].reduce((s,x)=>s+x.price*x.qty,0);
+function render(){
+const w=t(),items=$("#cart-items"),sum=$("#cart-summary");if(!items)return;
+items.innerHTML=cart.size?[...cart.values()].map(x=>'<article class="cart-line"><div><b>'+x.name+'</b><small>'+money(x.price)+' · '+money(x.price*x.qty)+'</small></div><div class="qty-control"><button type="button" data-qty="'+x.id+'" data-step="-1">−</button><span>'+x.qty+'</span><button type="button" data-qty="'+x.id+'" data-step="1">+</button></div><button type="button" class="cart-remove" data-remove="'+x.id+'">'+w.remove+'</button></article>').join(""):'<p class="cart-empty">'+w.empty+'</p>';
+const isDelivery=$('input[name="orderType"]:checked')?.value==="delivery";
+sum.innerHTML='<div><span>'+w.subtotal+'</span><b>'+money(subtotal())+'</b></div>'+(isDelivery?'<div><span>'+w.fee+'</span><b>'+w.confirm+'</b></div>':'<p>'+w.pickupInfo+'</p>');
+$("#cart-count").textContent=[...cart.values()].reduce((n,x)=>n+x.qty,0);$("#cart-total").textContent=money(subtotal());
+document.querySelectorAll("[data-cart]").forEach(el=>{if(w[el.dataset.cart])el.textContent=w[el.dataset.cart]});
+document.querySelectorAll(".menu-add").forEach(b=>{const x=cart.get(b.dataset.add);b.textContent=x?(document.documentElement.lang==="en"?"ADD":document.documentElement.lang==="fr"?"AJOUTER":"AÑADIR")+" + "+x.qty:(document.documentElement.lang==="en"?"ADD +":document.documentElement.lang==="fr"?"AJOUTER +":"AÑADIR +")});
+}
+function open(){const d=$("#cart-drawer");d.classList.add("open");d.setAttribute("aria-hidden","false");document.body.classList.add("cart-open");render()}
+function close(){const d=$("#cart-drawer");d.classList.remove("open");d.setAttribute("aria-hidden","true");document.body.classList.remove("cart-open")}
+document.addEventListener("click",e=>{
+const a=e.target.closest("[data-add]");if(a){const x=cart.get(a.dataset.add);if(x)x.qty++;else cart.set(a.dataset.add,{id:a.dataset.add,name:a.dataset.name,price:Number(a.dataset.price),qty:1});render();return}
+const q=e.target.closest("[data-qty]");if(q){const x=cart.get(q.dataset.qty);if(x){x.qty+=Number(q.dataset.step);if(x.qty<1)cart.delete(q.dataset.qty)}render();return}
+const r=e.target.closest("[data-remove]");if(r){cart.delete(r.dataset.remove);render()}
+if(e.target.closest(".cart-launch"))open();if(e.target.closest("[data-close-cart]"))close();
+});
+document.querySelectorAll('input[name="orderType"]').forEach(r=>r.addEventListener("change",()=>{$("#delivery-fields").hidden=r.value!=="delivery";render()}));
+$("#checkout-form")?.addEventListener("submit",e=>{
+e.preventDefault();const w=t(),delivery=$('input[name="orderType"]:checked')?.value==="delivery",address=$("#delivery-address").value.trim(),error=$("#checkout-error");error.textContent="";
+if(!cart.size){error.textContent=w.empty;return}if(delivery&&subtotal()<10){error.textContent=w.min;return}if(delivery&&!address){error.textContent=w.addressRequired;$("#delivery-address").focus();return}
+const lines=[w.intro,"",...[...cart.values()].map(x=>x.qty+" × "+x.name+" — "+money(x.price*x.qty)),"",w.subtotal+": "+money(subtotal()),"Order type: "+(delivery?w.deliveryOrder:w.pickupOrder)];
+if(delivery)lines.push(w.address+": "+address,w.area,w.feeNote);
+lines.push("Payment: "+($("#payment-method").value==="cash"?w.cashPay:w.cardPay),"",w.thanks);
+window.open("https://wa.me/34622456838?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
+});
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setTimeout(render,0)));
+render();
+})();
