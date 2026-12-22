@@ -10,7 +10,7 @@ const w=t(),items=$("#cart-items"),sum=$("#cart-summary");if(!items)return;
 items.innerHTML=cart.size?[...cart.values()].map(x=>'<article class="cart-line"><div><b>'+x.name+'</b><small>'+money(x.price)+' · '+money(x.price*x.qty)+'</small></div><div class="qty-control"><button type="button" data-qty="'+x.id+'" data-step="-1" aria-label="Decrease quantity of '+x.name+'">−</button><span aria-live="polite">'+x.qty+'</span><button type="button" data-qty="'+x.id+'" data-step="1" aria-label="Increase quantity of '+x.name+'">+</button></div><button type="button" class="cart-remove" data-remove="'+x.id+'">'+w.remove+'</button></article>').join(""):'<p class="cart-empty">'+w.empty+'</p>';
 const isDelivery=$('input[name="orderType"]:checked')?.value==="delivery";
 sum.innerHTML='<div><span>'+w.subtotal+'</span><b>'+money(subtotal())+'</b></div>'+(isDelivery?'<div><span>'+w.fee+'</span><b>'+w.confirm+'</b></div>':'<p>'+w.pickupInfo+'</p>');
-const count=[...cart.values()].reduce((n,x)=>n+x.qty,0);$("#cart-count").textContent=count;if($("#cart-count-top"))$("#cart-count-top").textContent=count;$("#cart-total").textContent=money(subtotal());
+const count=[...cart.values()].reduce((n,x)=>n+x.qty,0);const checkoutButton=$(".checkout-submit");if(checkoutButton)checkoutButton.disabled=count===0;$("#cart-count").textContent=count;if($("#cart-count-top"))$("#cart-count-top").textContent=count;$("#cart-total").textContent=money(subtotal());
 document.querySelectorAll("[data-cart]").forEach(el=>{if(w[el.dataset.cart])el.textContent=w[el.dataset.cart]});
 document.querySelectorAll(".menu-add").forEach(b=>{if(b.disabled){b.textContent="OUT OF STOCK";return}const x=cart.get(b.dataset.add);b.textContent=x?(document.documentElement.lang==="en"?"ADD":document.documentElement.lang==="fr"?"AJOUTER":"AÑADIR")+" + "+x.qty:(document.documentElement.lang==="en"?"ADD +":document.documentElement.lang==="fr"?"AJOUTER +":"AÑADIR +")});
 }
@@ -27,7 +27,7 @@ if(e.target.closest(".cart-launch"))open();if(e.target.closest("[data-close-cart
 document.querySelectorAll('input[name="orderType"]').forEach(r=>r.addEventListener("change",()=>{$("#delivery-fields").hidden=r.value!=="delivery";render()}));
 $("#checkout-form")?.addEventListener("submit",e=>{
 e.preventDefault();const w=t(),delivery=$('input[name="orderType"]:checked')?.value==="delivery",address=$("#delivery-address").value.trim(),error=$("#checkout-error");error.textContent="";
-if(!cart.size){error.textContent=w.empty;return}if(delivery&&subtotal()<10){error.textContent=w.min;return}if(delivery&&!address){error.textContent=w.addressRequired;$("#delivery-address").focus();return}
+if(!cart.size){error.textContent=w.empty;return}if(delivery&&subtotal()<10){error.textContent=w.min;return}if(delivery&&!address){error.textContent=w.addressRequired;$("#delivery-address").focus();return}if(delivery&&address.length<8){error.textContent=document.documentElement.lang==="fr"?"Veuillez préciser votre adresse complète.":document.documentElement.lang==="en"?"Please enter a more complete delivery address.":"Introduce una dirección más completa.";$("#delivery-address").focus();return}
 const lines=[w.intro,"",...[...cart.values()].map(x=>x.qty+" × "+x.name+" — "+money(x.price*x.qty)),"",w.subtotal+": "+money(subtotal()),w.orderTypeLabel+": "+(delivery?w.deliveryOrder:w.pickupOrder)];
 if(delivery)lines.push(w.address+": "+address,w.area,w.feeNote);
 lines.push(w.paymentLabel+": "+($("#payment-method").value==="cash"?w.cashPay:w.cardPay),"",w.thanks);
