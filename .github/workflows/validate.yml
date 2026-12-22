@@ -27,7 +27,7 @@ jobs:
           const required = [
             ['cart add controls', 'data-add-cart'],
             ['WhatsApp order handoff', 'https://wa.me/34622456838?text='],
-            ['minimum order validation', 'if(sum<10)'],
+            ['delivery-only minimum order validation', 'if(orderType==="delivery"&&sum<10)'],
             ['delivery address field', 'order-address'],
             ['quantity controls', 'data-cart-action'],
             ['restaurant-confirmed delivery charge', 'Delivery charge to be confirmed by restaurant']
