@@ -315,3 +315,5 @@ body{background:#f6f6f4;color:#171717}
  .lang-btn{min-width:36px;min-height:42px;font-size:11px}
  .menu-add{min-height:44px;min-width:88px;padding:10px 15px;font-size:11px}
 }
+
+.skip-link{position:absolute;left:16px;top:8px;z-index:1000;padding:12px 16px;background:#f8b600;color:#17120b;font-weight:800;transform:translateY(-160%);transition:transform .2s}.skip-link:focus{transform:translateY(0)}
