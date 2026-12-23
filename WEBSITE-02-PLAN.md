@@ -62,3 +62,21 @@ Build a completely separate, mobile-first, tourist-friendly website experience f
 
 ## Quality gates
 Each phase must be checked before moving on. Never claim browser/device testing unless it was actually performed. Verify all links, language coverage, menu prices, order rules, mobile layout, metadata and deployment path before presenting the final candidate.
+
+## Verified technical implementation
+
+This stack record is based on the current Website 02 source tree and implementation files. It describes what is present, not a claim of independent device testing.
+
+- **Languages and web standards:** HTML5, CSS3, and browser-native JavaScript (Vanilla JavaScript).
+- **Styling and responsive layout:** custom CSS; CSS media queries; CSS custom properties; no CSS framework detected.
+- **JavaScript architecture:** separate `app.js` and `cart.js`; no frontend framework or bundler detected.
+- **Browser storage:** `localStorage` for the selected language and cart contents.
+- **Browser APIs and capabilities:** DOM events, `MutationObserver`, `window.open`, and `matchMedia` for reduced-motion preference.
+- **External resources:** Google Fonts (DM Sans and Oswald); WhatsApp click-to-chat order handoff; Google Maps directions link.
+- **SEO and sharing:** canonical URL, Open Graph, Twitter card metadata, Restaurant JSON-LD, `robots.txt`, and XML sitemap.
+- **Hosting/deployment:** GitHub Pages static hosting; no server-side backend, database, online payment processor, or paid runtime API is present in this implementation.
+- **Development workflow:** Git and GitHub repository; GitHub Actions validation workflow is present at `.github/workflows/validate.yml` (workflow execution status must be checked separately).
+- **Dependencies:** no package manifest or installed runtime dependency is present in the Website 02 directory; Google Fonts is an external font resource.
+- **Not verified:** browser/device QA, Lighthouse scores, automated end-to-end checkout testing, and real WhatsApp order completion.
+
+Keep this record updated only when a technology is confirmed in the source or deployment configuration. Do not add a framework, database, API, or testing tool unless evidence is found.
